@@ -6,12 +6,12 @@ PC (DESKTOP-SID2DCK): zapret — автозапуск-служба 'zapret' (п�
 §
 VPS 5.253.30.126 (India) жив, но с 14.12.2026 провайдер блокирует его IP целиком (ping/SSH/443 мертвы, внешние ноды видят) — нужен новый IP, иначе туннели невозможны. 2.56.172.94 мёртв.
 §
-This shell runs non-admin (net session fails); elevated work needs powershell Start-Process ... -Verb RunAs and the user clicking the UAC prompt. WinDivert/winws processes can't be killed from the non-admin shell.
+This shell runs non-admin (net session fails); elevated work needs powershell Start-Process ... -Verb RunAs and the user clicking the UAC prompt. WinDivert/winws processes can't be killed from the non-admin shell. Фоновые задачи на Windows — без окон: pythonw + CREATE_NO_WINDOW у subprocess, wscript hidden (бесят всплывающие консоли).
 §
 Hermes Telegram: SOCKS5 127.0.0.1:1081 = C:/Users/USER/sslocal/tg_socks.py (CONNECT к api.telegram.org уводится на живой край 149.154.167.220); автозапуск Startup/tg-socks-1081.vbs -> tg_socks_loop.bat.
 §
 Hermes персоны: girl = Лиза (Елизавета), guy = Жора, .lively — в personalities (корневой ключ), переключение /personality <name> или `hermes config set display.personality`. Голос по персоне — tts_voice_map.json (girl/lively = RU_Female_Kropina_YouTube, guy = RU_Male_Minaev), мост применяет его при смене персоны. Разметка ударений RUAccent выключена флагом tts_stress_off — она ухудшает ударения.
 §
-Мои артефакты (файлы, отчёты, HTML, картинки) кладу в C:\Users\USER\Desktop\Hermes\, не в корень рабочего стола (просьба от 09.11.2026).
+Мои артефакты кладу в C:\Users\USER\Desktop\Hermes\, не в корень рабочего стола.
 §
 Провайдер Руслана шейпит BitTorrent: qBittorrent с режимом «Требовать шифрование» поднялся с 4 до ~28 Мбит/с; IP серый (CGNAT), VPN не нужен.
