@@ -64,11 +64,15 @@ def collect(root: Path) -> dict[str, Path]:
     return files
 
 
+GIT_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
 def git(repo: Path, *args: str, check: bool = False) -> subprocess.CompletedProcess:
     proc = subprocess.run(
         ["git", "-C", str(repo), *args],
         capture_output=True,
         text=True,
+        creationflags=GIT_FLAGS,
     )
     if check and proc.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} failed: {proc.stderr.strip() or proc.stdout.strip()}")
