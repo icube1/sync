@@ -122,6 +122,22 @@ def sync(hermes_home: Path, repo: Path, dry_run: bool, push: bool, log) -> int:
     stored = collect(repo)
     all_keys = sorted(set(live) | set(stored) | set(state))
 
+    # Safety guard: never wipe live files if the repo checkout looks broken/empty.
+    if state:
+        live_unchanged = [
+            rel for rel in state
+            if rel in live
+            and rel not in stored
+            and sha256_file(live[rel]) == state[rel]
+        ]
+        if len(live_unchanged) > max(3, len(state) // 3):
+            log(
+                "ERROR: repo is missing too many previously synced files "
+                f"({len(live_unchanged)}/{len(state)}); refusing to delete live files. "
+                "Restore the repo (git checkout/reset) and rerun."
+            )
+            return 2
+
     conflicts = 0
     changed = 0
     conflict_dir = hermes_home / "sync-conflicts" / time.strftime("%Y%m%d-%H%M%S")
