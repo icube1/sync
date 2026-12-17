@@ -1,0 +1,21 @@
+# Dashboard HTML Template
+
+## Structure
+- Dark theme (#1a1a2e background, #16213e cards)
+- 4-column grid layout for Daily Log, Workouts, Goals, Charts
+- Chart.js integration for line charts (weight, sleep trends)
+
+## Data Persistence
+- LocalStorage for session data
+- Backend JSON files in `health_data/` folder
+- Auto-save on form submission via AJAX
+
+## Key Features
+1. Date picker (input type="date")
+2. Numeric inputs with step attributes
+3. Form validation before save
+4. Recent entries displayed in tables (last 10)
+5. Dual charts for weight and sleep
+
+## File Path
+`dashboard.html` in project root, served at `http://localhost:8000/dashboard.html`

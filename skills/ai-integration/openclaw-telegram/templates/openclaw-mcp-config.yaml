@@ -1,0 +1,20 @@
+mcp_servers:
+  openclaw:
+    command: "openclaw"
+    args:
+      - mcp
+      - serve
+      - --token-file
+      - ~/.openclaw/gateway.token
+      - --claude-channel-mode
+      - off
+    type: stdio
+
+# For Bridge pattern (delegated task execution):
+# mcp_servers:
+#   openclaw-bridge:
+#     command: "python"
+#     args:
+#       - -m
+#       - bridge_server
+#     type: stdio
