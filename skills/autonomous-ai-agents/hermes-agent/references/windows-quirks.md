@@ -63,3 +63,20 @@ POSIX-newline files to CRLF.
 every Hermes tool and most Windows APIs. Prefer forward slashes in code
 and logs — avoids shell-escaping backslashes in bash.
 
+**A PATH over ~8191 chars silently breaks `hermes update` / `hermes desktop --force-build`.**
+Symptom: `pnpm` fails the root `preinstall` hook with `"node" is not
+recognized as an internal or external command` (or its garbled Russian
+twin), the CLI reports `Preparing Node dependencies failed`, later
+`Desktop GUI build failed`, and the next launch still says an update is
+owed — while `node -v`, `pnpm exec node -v` and even a short-PATH
+`pnpm run preinstall` all succeed. Cause: cmd.exe truncates a single env
+var above 8191 chars, and pnpm runs lifecycle scripts through `cmd`, so
+`node` falls off the end. Hermes's own `hermes\bin` entry tends to get
+duplicated by installers — check with
+`[Environment]::GetEnvironmentVariable('Path','User').Length` (registry, not
+`$env:Path`) and look for repeated entries. Fix: back up the value, dedupe
+the user PATH (drop entries already in the machine PATH), write it back
+with `SetEnvironmentVariable(...,'User')`, broadcast `WM_SETTINGCHANGE`,
+then re-run the build. Verify by checking the total length stays under
+~8000 once Hermes prepends its tool dirs.
+
