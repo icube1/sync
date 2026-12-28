@@ -2,7 +2,7 @@ Project: ~/Desktop/analytics/analytics/ (branch master). Terminal = bash/MSYS: n
 §
 Hermes embedded browser (::preview) opens file directly in chat without external browser. Трекеры (health и будущие) живут в ~/Desktop/dev/trackers/: один сервер server.py на все, фронты в trackers/<name>/, данные в data/<name>/, API /api/<name>/<file>.json. Запуск: python server.py или start.bat → http://localhost:8000/. Аналитика (Desktop/analytics) к трекерам не относится.
 §
-PC (DESKTOP-SID2DCK): zapret — автозапуск-служба 'zapret' (папка C:/Users/USER/Desktop/zapret, стратегия general/ALT11), даёт YouTube/Discord без VPN; на Telegram не влияет.
+PC (DESKTOP-SID2DCK): zapret — автозапуск-служба 'zapret' (C:/Users/USER/Desktop/zapret, v2.0.0 zapret2, general/ALT11 + YouTube WS ws-disorder), даёт YouTube/Discord без VPN; на Telegram не влияет.
 §
 VPS 5.253.30.126 (India) жив, но с 14.12.2026 провайдер блокирует его IP целиком (ping/SSH/443 мертвы, внешние ноды видят) — нужен новый IP, иначе туннели невозможны. 2.56.172.94 мёртв.
 §
